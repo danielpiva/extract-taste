@@ -243,23 +243,24 @@ function digestMarkdown(d) {
   ].join('\n')
 }
 
-// A consent banner covers the page in every screenshot: accept it once, if one is obvious
+// A consent banner covers the page in every screenshot: dismiss it once, if one is obvious
 const CONSENT = `(() => {
-  // any language: accept first, else reject (either clears the banner), else hide it
+  // only buttons inside the banner, any language: reject first, else accept (either clears it), else hide it
+  const reject = /^(reject|decline|deny|refuse|disagree|no thanks|continue without|(only |use |allow |accept )*(strictly necessary|necessary|essential|required)( cookies)?( only)?$|refuser|tout refuser|continuer sans|ablehnen|alle ablehnen|nur (notwendige|erforderliche)|rechazar|rifiuta|rejeitar|recusar|weigeren|afwijzen|avvisa|hylkää)/i
   const accept = /^(accept|allow|agree|i agree|got it|ok|okay|accepter|tout accepter|j'accepte|autoriser|d'accord|akzeptieren|alle akzeptieren|zustimmen|einverstanden|aceptar|acepto|accetta|accetto|aceitar|accepteren|akkoord|godkänn|hyväksy)\\b/i
-  const reject = /^(reject|decline|deny|refuser|tout refuser|ablehnen|alle ablehnen|rechazar|rifiuta|rejeitar|weigeren)\\b/i
-  const btns = [...document.querySelectorAll('button, a[role=button], [role=button], input[type=button], input[type=submit]')]
-    .filter((el) => el.getBoundingClientRect().width > 0)
-    .map((el) => ({ el, t: (el.textContent || el.value || '').trim().replace(/\\s+/g, ' ') }))
-    .filter((b) => b.t.length <= 40)
-  const b = btns.find((b) => accept.test(b.t)) || btns.find((b) => reject.test(b.t))
-  if (b) { b.el.click(); return b.t }
   const banners = [...document.querySelectorAll('body *')].filter((el) => {
     const cs = getComputedStyle(el)
-    return (cs.position === 'fixed' || cs.position === 'sticky') && /cookie|consent|gdpr|rgpd|privacy|datenschutz|confidentialit/i.test(el.textContent || '') && el.getBoundingClientRect().height > 40 && el.getBoundingClientRect().top > 60
+    return (cs.position === 'fixed' || cs.position === 'sticky') && /cookie|consent|gdpr|rgpd|privacy|datenschutz|confidentialit/i.test(el.textContent || '') && el.getBoundingClientRect().height > 40
   })
-  banners.forEach((el) => el.style.setProperty('display', 'none', 'important'))
-  return banners.length ? 'hid a consent banner' : ''
+  const btns = [...document.querySelectorAll('button, a[role=button], [role=button], input[type=button], input[type=submit]')]
+    .filter((el) => banners.some((banner) => banner.contains(el)) && el.getBoundingClientRect().width > 0)
+    .map((el) => ({ el, t: (el.textContent || el.value || '').trim().replace(/\\s+/g, ' ') }))
+    .filter((b) => b.t.length <= 40)
+  const b = btns.find((b) => reject.test(b.t)) || btns.find((b) => accept.test(b.t))
+  if (b) { b.el.click(); return b.t }
+  const covering = banners.filter((el) => el.getBoundingClientRect().top > 60)
+  covering.forEach((el) => el.style.setProperty('display', 'none', 'important'))
+  return covering.length ? 'hid a consent banner' : ''
 })()`
 
 // The first screen's actions, at rest and hovered: states the digest can only list
