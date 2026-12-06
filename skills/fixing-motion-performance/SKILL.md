@@ -122,9 +122,9 @@ Reference these guidelines when:
 ## common fixes
 
 ```css
-/* layout thrashing: animate transform instead of width */
-/* before */ .panel { transition: width 0.3s; }
-/* after */  .panel { transition: transform 0.3s; }
+/* layout animation: slide the panel in instead of growing its width */
+/* before */ .panel { width: 0; transition: width 0.3s; } .panel.open { width: 320px; }
+/* after */  .panel { width: 320px; transform: translateX(-100%); transition: transform 0.3s; } .panel.open { transform: none; }
 
 /* scroll-linked: use scroll-timeline instead of JS */
 /* before */ window.addEventListener('scroll', () => el.style.opacity = scrollY / 500)
@@ -140,7 +140,9 @@ const first = el.getBoundingClientRect();
 el.classList.add('moved');
 const last = el.getBoundingClientRect();
 el.style.transform = `translateX(${first.left - last.left}px)`;
-requestAnimationFrame(() => { el.style.transition = 'transform 0.3s'; el.style.transform = ''; });
+el.offsetWidth; // commit the inverted frame, or the transition has nothing to start from
+el.style.transition = 'transform 0.3s';
+el.style.transform = '';
 ```
 
 ## review guidance
