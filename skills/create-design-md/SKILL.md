@@ -9,7 +9,7 @@ Create a `DESIGN.md` for one product or coherent website. Record the design lang
 
 ## Boundaries
 
-- Modify only `DESIGN.md`. Do not change product source, dependencies, configuration, or generated files.
+- Modify only `DESIGN.md`. Do not change product source, dependencies, configuration, or generated files. The one exception is the temporary copy used for the diff in step 5: it goes outside the repository and is deleted afterward.
 - Use the DESIGN.md format contract below. Do not invent a competing schema.
 - Do not copy every discovered token or component into the document.
 - Do not convert repetition, local styling, or visual preference into product intent.
@@ -233,7 +233,7 @@ Inspect the output. Every populated frontmatter category supported by the target
 
 For `css-tailwind`, verify these output families: `colors` → `--color-*`, `typography.<name>.fontFamily` → `--font-*`, `typography.<name>.fontSize` → `--text-*`, `rounded` → `--radius-*`, and `spacing` → `--spacing-*`. Typography entries are named scales; put `fontFamily`, `fontSize`, and `lineHeight` inside each scale, never under arbitrary source nesting such as `font-family`. If `typography` is populated but the export contains neither `--font-*` nor `--text-*`, the document is invalid and must be rewritten before reporting.
 
-When updating an existing document, preserve its original contents temporarily and run:
+When updating an existing document, copy the original to a temporary file outside the repository, run the diff, then delete the copy:
 
 ```bash
 npx @google/design.md@0.4.0 diff <previous-file> DESIGN.md
