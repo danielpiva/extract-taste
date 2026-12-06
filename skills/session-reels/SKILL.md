@@ -1,12 +1,15 @@
 ---
 name: session-reels
-description: Turn past coding-agent sessions into a swipeable web feed of short visual reels, one session = one reel, showing everything you've built. Opens a local page to swipe, replay and export each reel as MP4. Use when someone wants to see, browse or show what they built, a visual history of their work, a recap or highlight reel of sessions, "what did I build this week", or a clip to post.
+description: Turn past Claude Code sessions into a swipeable web feed of short visual reels, one session = one reel, showing everything you've built. Opens a local page to swipe, replay and export each reel as MP4. Use when someone wants to see, browse or show what they built, a visual history of their work, a recap or highlight reel of sessions, "what did I build this week", or a clip to post.
 ---
 
 # Session reels
 
 A feed of everything you've built. **One session = one reel.** Swipe through them, replay them,
 export any of them as a video. The feed is the result; don't answer with a written summary.
+
+It reads Claude Code transcripts only (`~/.claude/projects`), whichever agent runs it: sessions from
+Codex, OpenCode, Cursor or other agents never appear. If `R` finds none, say so and stop.
 
 `R` below is `node <this folder>/reel.ts`. Needs Node 22.18+ (or 23.6+) on macOS or Linux;
 export also needs Chrome and ffmpeg.
