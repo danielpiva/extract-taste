@@ -32,10 +32,10 @@ If the goal is clear, choose the right category, load the smallest useful skill 
 ## CLI
 
 ```bash
-npx ui-skills start
-npx ui-skills categories
-npx ui-skills list --category <category>
-npx ui-skills get <slug>
+npx ui-skills@0.2.4 start
+npx ui-skills@0.2.4 categories
+npx ui-skills@0.2.4 list --category <category>
+npx ui-skills@0.2.4 get <slug>
 ```
 
 ## Selection Rules

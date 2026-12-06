@@ -111,7 +111,7 @@ Identify the repository's export target before writing frontmatter: `css-tailwin
 Check the installed DESIGN.md specification before encoding theme modes:
 
 ```bash
-npx @google/design.md spec
+npx @google/design.md@0.4.0 spec
 ```
 
 If the specification supports `themes` and `default-theme`, use its theme-aware token syntax. Otherwise, put the default-theme value under each canonical semantic token and preserve exact alternate-theme values in a `## Themes` table. Do not create parallel `-light` and `-dark` token names, discard alternate-theme values, or use unreleased syntax. A fallback Themes table is documentation only; do not pretend it makes the frontmatter theme-aware.
@@ -220,13 +220,13 @@ Run one final no-op pass: remove vague advice such as “be thorough,” “keep
 Run structural linting:
 
 ```bash
-npx @google/design.md lint DESIGN.md
+npx @google/design.md@0.4.0 lint DESIGN.md
 ```
 
 Then run one compatibility export using the target selected above:
 
 ```bash
-npx @google/design.md export --format <format> DESIGN.md
+npx @google/design.md@0.4.0 export --format <format> DESIGN.md
 ```
 
 Inspect the output. Every populated frontmatter category supported by the target must emit its corresponding token category; an empty or missing category is a schema failure even when the command exits successfully. Rewrite the frontmatter and rerun validation until the category is emitted, unless the target genuinely cannot represent it. Do not report success while any populated category is missing from the export. Do not return the document while lint or export fails. Do not remove supported design information solely to satisfy an exporter limitation; report that limitation instead. Do not create or retain exported files.
@@ -236,7 +236,7 @@ For `css-tailwind`, verify these output families: `colors` → `--color-*`, `typ
 When updating an existing document, preserve its original contents temporarily and run:
 
 ```bash
-npx @google/design.md diff <previous-file> DESIGN.md
+npx @google/design.md@0.4.0 diff <previous-file> DESIGN.md
 ```
 
 Restore any removed accepted decision unless current governing evidence or the user explicitly replaces it.
