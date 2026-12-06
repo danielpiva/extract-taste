@@ -1,6 +1,7 @@
 ---
 name: session-reels
 description: Turn past Claude Code sessions into a swipeable web feed of short visual reels, one session = one reel, showing everything you've built. Opens a local page to swipe, replay and export each reel as MP4. Use when someone wants to see, browse or show what they built, a visual history of their work, a recap or highlight reel of sessions, "what did I build this week", or a clip to post.
+disable-model-invocation: true
 ---
 
 # Session reels

@@ -1,6 +1,7 @@
 ---
 name: filming-software
 description: Make a product film of software — a website or app filmed on a real screen through a real lens, as a sequence of moving shots joined by hard cuts, rendered frame by frame to MP4. Use for launch videos, product films, feature trailers, hero loops, teasers and social clips that should look filmed rather than screen-recorded or animated, including scrolling pages, push-ins, slides, rack focus, multi-page tours and screen recordings played on a device.
+disable-model-invocation: true
 ---
 
 # Filming software

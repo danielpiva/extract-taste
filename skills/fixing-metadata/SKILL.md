@@ -8,6 +8,7 @@ description: >
 license: MIT
 metadata:
   version: "1.0.1"
+disable-model-invocation: true
 ---
 
 # fixing-metadata

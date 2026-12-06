@@ -1,6 +1,7 @@
 ---
 name: photographing-software
 description: Create photographic images of software — a website or app shown on a real-looking laptop, display, tablet or phone, shot through a camera with depth of field, room light and film finish. Use for product photos, launch visuals, hero images and social posts that should look photographed rather than mocked up, including close-ups of UI text, three-quarter desk shots and full-device shots.
+disable-model-invocation: true
 ---
 
 # Photographing software

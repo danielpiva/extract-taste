@@ -1,6 +1,7 @@
 ---
 name: device-frames
 description: Create device-framed screenshots, product images, videos, or live UI mockups. Use when placing an image, recording, webpage, or component inside a phone, foldable, tablet, watch, laptop, monitor, or browser frame, including App Store-style visuals and launch videos.
+disable-model-invocation: true
 ---
 
 # Device frames
